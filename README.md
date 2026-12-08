@@ -16,7 +16,10 @@ Discord (help + community): https://discord.gg/k35at9FSs7
 ## Coming soon
 **New update: support for literally ALL models and companies** (Gemini, OpenAI, open-source and local models like Llama, Qwen, GLM and DeepSeek, and any agent that can run commands). Right now it is built and tested with Claude Code. Join the Discord and grab the **Skill Updates** role to hear when it ships.
 
-## Latest update (1.0.2)
+## Latest update (1.0.3)
+- New way to make props: **Forma**. Smooth man-made props with curves (trophies, mugs, lamps, bottles, machines, round signs, 3D text) from a short script in seconds, with a preview picture, then Import 3D into Studio. Free, no GPU, needs Node 20+. Guide: `references/07b-forma-props.md`, example: `assets/forma/trophy.forma`.
+
+## Update 1.0.2
 - Music is much louder for the first ~5 seconds (hook energy), then eases to the normal level. Turn off with `brand.music_intro_boost: 0`.
 
 ## Update 1.0.1
