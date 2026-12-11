@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Extract skill from skill.zip
+        run: python -m zipfile -e skill.zip roblox-story-studio
+      - name: Install dependencies
+        run: |
+          pip install -r roblox-story-studio/requirements.txt
+          pip install pytest
+      - name: Run tests
+        run: python -m pytest roblox-story-studio/scripts/tests -q
+
+  typescript:
+    # The inkbeat 3D-cartoon engine needs a heavy npm install; keep it advisory so it
+    # never blocks the Python checks.
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Typecheck inkbeat engine
+        working-directory: roblox-story-studio/engines/inkbeat/templates
+        run: |
+          npm install
+          npm run typecheck

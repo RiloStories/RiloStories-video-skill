@@ -19,6 +19,15 @@ Discord (help + community): https://discord.gg/k35at9FSs7
 ## Latest update (1.0.3)
 - New way to make props: **Forma**. Smooth man-made props with curves (trophies, mugs, lamps, bottles, machines, round signs, 3D text) from a short script in seconds, with a preview picture, then Import 3D into Studio. Free, no GPU, needs Node 20+. Guide: `references/07b-forma-props.md`, example: `assets/forma/trophy.forma`.
 
+## Update 1.0.4
+Reliability pass on the render pipeline (no change to the default 30 fps output):
+- `render.fps` in project.json is now honoured end-to-end; the post stage (`post2.py` / `cta.py`) previously hardcoded 30 fps, so a non-30 fps silently produced a wrong-speed video.
+- `sync_check.py` no longer crashes on `N/A` stream durations and is robust to multiple same-type streams (the publish gate).
+- `run.py` warns when a video exceeds the 12-bit on-screen frame counter (~136 s at 30 fps) instead of silently mislabelling frames.
+- `music.py elevenlabs` and the capture modules fail with clear messages; capture imports are guarded so non-Windows use gets a helpful "Roblox Studio is Windows-only" error (the inkbeat 3D engine still runs anywhere).
+- `cta.py` heading colour fixed (dead `t < 99` branch removed); `common.py` character-name handling centralised (`BUILTIN_CAST` / `_cast_key`).
+- Added `requirements.txt`, a `pytest`/`unittest` smoke suite (`scripts/tests/`), and a GitHub Actions CI workflow.
+
 ## Update 1.0.2
 - Music is much louder for the first ~5 seconds (hook energy), then eases to the normal level. Turn off with `brand.music_intro_boost: 0`.
 
